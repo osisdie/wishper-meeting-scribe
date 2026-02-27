@@ -1,0 +1,7 @@
+# Environment variables
+**/.env
+**/.env.*
+!.env.example
+appsettings.local.json
+**/appsettings.local.json
+**/service-account-key.json

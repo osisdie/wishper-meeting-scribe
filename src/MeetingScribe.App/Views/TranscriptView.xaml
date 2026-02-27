@@ -1,0 +1,64 @@
+<UserControl x:Class="MeetingScribe.App.Views.TranscriptView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="clr-namespace:MeetingScribe.Core.Models;assembly=MeetingScribe.Core">
+
+    <UserControl.Resources>
+        <Style x:Key="SegmentStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Consolas, Courier New"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Border Background="#1E1E2E" Padding="4">
+        <ListBox ItemsSource="{Binding Segments}"
+                 Background="Transparent" BorderThickness="0"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 ScrollViewer.CanContentScroll="False"
+                 x:Name="TranscriptList"
+                 VirtualizingPanel.ScrollUnit="Pixel">
+
+            <ListBox.ItemTemplate>
+                <DataTemplate DataType="{x:Type models:TranscriptSegment}">
+                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                        <TextBlock Text="{Binding Timestamp, StringFormat='{}{0:HH:mm:ss}'}"
+                                   Foreground="#585B70" FontFamily="Consolas" FontSize="12"
+                                   VerticalAlignment="Top" Width="65"/>
+                        <TextBlock Text="{Binding SourceLabel}" FontFamily="Consolas" FontSize="12"
+                                   Width="70" VerticalAlignment="Top">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="#89B4FA"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Source}" Value="Microphone">
+                                            <Setter Property="Foreground" Value="#A6E3A1"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <TextBlock Text="{Binding Text}" Foreground="#CDD6F4"
+                                   FontFamily="Segoe UI, sans-serif" FontSize="13"
+                                   TextWrapping="Wrap"
+                                   MaxWidth="600"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Padding" Value="0"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#313244"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </ListBox.ItemContainerStyle>
+        </ListBox>
+    </Border>
+</UserControl>

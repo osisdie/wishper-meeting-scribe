@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>MeetingScribe.Core</RootNamespace>
+    <!-- Core is a plain class library — no WPF dependency -->
+    <UseWPF>false</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="$(NAudioVersion)" />
+    <PackageReference Include="Whisper.net" Version="$(WhisperNetVersion)" />
+    <PackageReference Include="Whisper.net.Runtime" Version="$(WhisperNetVersion)" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="$(CommunityToolkitMvvmVersion)" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="$(HostingVersion)" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="$(HostingVersion)" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="$(HostingVersion)" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="$(HostingVersion)" />
+  </ItemGroup>
+
+</Project>
