@@ -27,6 +27,13 @@ sessions/
 appsettings.local.json
 **/appsettings.local.json
 
+## Firebase
+firebase-debug.log
+firebase-debug.*.log
+
+## Playwright MCP
+.playwright-mcp/
+
 ## Build
 publish/
 artifacts/

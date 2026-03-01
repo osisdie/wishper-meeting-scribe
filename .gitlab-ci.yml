@@ -1,0 +1,56 @@
+variables:
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
+  CONFIGURATION: Release
+
+stages:
+  - build
+  - test
+  - publish
+
+# ── Build ────────────────────────────────────────
+build:
+  stage: build
+  tags: [windows]               # WPF requires a Windows runner
+  script:
+    - dotnet restore MeetingScribe.sln
+    - dotnet build MeetingScribe.sln -c $CONFIGURATION --no-restore
+  artifacts:
+    paths:
+      - src/*/bin/
+      - tests/*/bin/
+    expire_in: 1 hour
+
+# ── Test ─────────────────────────────────────────
+test:
+  stage: test
+  tags: [windows]
+  needs: [build]
+  script:
+    - dotnet test MeetingScribe.sln -c $CONFIGURATION --no-build --logger "trx;LogFileName=results.trx"
+  artifacts:
+    when: always
+    paths:
+      - '**/*.trx'
+    reports:
+      junit: '**/*.trx'
+    expire_in: 7 days
+
+# ── Publish (main only) ─────────────────────────
+publish:
+  stage: publish
+  tags: [windows]
+  needs: [test]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - >-
+      dotnet publish src/MeetingScribe.App/MeetingScribe.App.csproj
+      -c Release
+      -o publish
+      --self-contained false
+  artifacts:
+    paths:
+      - publish/
+    expire_in: 30 days
